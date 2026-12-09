@@ -46,13 +46,10 @@ type PublicGroup struct {
 }
 
 func publicNode(node domain.Node) PublicNode {
-	labels := node.Labels
-	if labels == nil {
-		labels = map[string]string{}
-	}
+	labels := maskPublicLabels(node.Labels)
 	return PublicNode{
-		ID: node.ID, Hostname: node.Hostname, GroupID: node.GroupID, GroupName: node.GroupName,
-		GroupColor: node.GroupColor, Address: node.Address, OS: node.OS, Kernel: node.Kernel,
+		ID: node.ID, Hostname: maskPublicHostname(node.Hostname), GroupID: node.GroupID, GroupName: node.GroupName,
+		GroupColor: node.GroupColor, Address: maskIPAddress(node.Address), OS: node.OS, Kernel: node.Kernel,
 		Arch: node.Arch, Status: node.Status, Labels: labels, CPUCores: node.CPUCores,
 		CPUModel: node.CPUModel, TotalMemoryBytes: node.TotalMemoryBytes,
 		TotalDiskBytes: node.TotalDiskBytes, CollectorIntervalSeconds: node.CollectorIntervalSeconds,
