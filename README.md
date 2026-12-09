@@ -32,7 +32,8 @@ Beat 是一个面向网络节点的轻量级指标采集与可观测平台。它
 ### 前置条件
 
 - Go `1.26+`
-- Node.js `24+` 和 npm
+- Node.js `24+` 和 npm `12+`
+- Vite `8.4+`、TypeScript `7.0+`、Tailwind CSS `4.3+`
 
 ### 构建
 
